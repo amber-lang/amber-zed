@@ -1,72 +1,152 @@
-(comment) @comment
+; General captures first: later, more specific patterns take precedence in Zed.
 
-[
-    "and"
-    "as"
-    "break"
-    "const"
-    "continue"
-    "echo"
-    "else"
-    "exit"
-    "exited"
-    "fail"
-    "failed"
-    "for"
-    "from"
-    "fun"
-    "if"
-    "import"
-    "in"
-    "is"
-    "len"
-    "let"
-    "lines"
-    "loop"
-    "main"
-    "mv"
-    "nameof"
-    "not"
-    "or"
-    "pub"
-    "return"
-    "silent"
-    "succeeded"
-    "sudo"
-    "then"
-    "trust"
-    "unsafe"
-    "while"
-] @keyword
+(variable) @variable
+
+; Comments
+
+(comment) @comment
+(doc_comment) @comment.doc
+(shebang) @preproc
+(preprocessor_directive) @attribute
 
 ; Literals
-(boolean) @constant.builtin.boolean
-(number) @constant.numeric
-(null) @constant.numeric
+
 (string) @string
-(status) @keyword
-(command) @string
-(block) @delimiter
-(parentheses) @delimiter
-(while_loop) @keyword
-(variable_init) @keyword
-(variable_assignment) @delimiter
-(builtin_stmt) @keyword
-(builtin_expr) @keyword
-(variable) @variable
-(escape_sequence) @constant.character.escape
+(escape_sequence) @string.escape
+(command) @string.special
+(command_option) @constant
+(integer) @number
+(number) @number
+(boolean) @boolean
+(null) @constant
+(status) @variable.special
+
+(command
+  "$" @punctuation.special)
+
+; Types
+
 (type_name_symbol) @type
-(interpolation) @delimiter
-(reference) @keyword
-(preprocessor_directive) @comment
-(shebang) @comment
-(parameter_list) @delimiter
-(handler_propagation) @delimiter
+
+; Parameters
+
+(function_parameter_list_item
+  name: (variable) @variable.parameter)
+
+(main_block
+  args: (variable) @variable.parameter)
+
+(handler_failed
+  (variable) @variable.parameter)
+
+(handler_exited
+  (variable) @variable.parameter)
+
+; Functions
+
 (function_definition
-    name: (variable) @function.method)
+  name: (variable) @function)
+
 (function_call
-    name: (variable) @function.method)
-(import_statement
-    "pub" @keyword
-    "import" @keyword
-    "from" @keyword)
+  name: (variable) @function)
+
+(builtin) @function.builtin
+
+(nameof
+  "nameof" @function.builtin)
+
+; Keywords
+
+[
+  "let"
+  "const"
+  "pub"
+  "fun"
+  "return"
+  "import"
+  "from"
+  "if"
+  "else"
+  "then"
+  "for"
+  "in"
+  "while"
+  "loop"
+  "break"
+  "continue"
+  "main"
+  "test"
+  "fail"
+  "failed"
+  "succeeded"
+  "exited"
+] @keyword
+
+(import_item
+  "as" @keyword)
+
+(reference) @keyword
+(command_modifier) @keyword
+(handler_propagation) @operator
+
+[
+  "and"
+  "or"
+  "not"
+  "is"
+  "len"
+] @keyword
+
+(type_operation
+  "as" @keyword)
+
+; Operators
+
+[
+  "="
+  "+="
+  "-="
+  "*="
+  "/="
+  "%="
+  "+"
+  "-"
+  "*"
+  "/"
+  "%"
+  "=="
+  "!="
+  "<"
+  "<="
+  ">"
+  ">="
+  ".."
+  "..="
+  "|"
+] @operator
+
+(function_definition
+  "?" @operator)
+
+; Punctuation
+
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @punctuation.bracket
+
+[
+  ","
+  ":"
+  ";"
+] @punctuation.delimiter
+
+; Interpolation braces come after the generic brackets so they take precedence
+
+(interpolation
+  "{" @punctuation.special
+  "}" @punctuation.special)

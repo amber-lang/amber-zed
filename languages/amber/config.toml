@@ -1,7 +1,7 @@
 name = "Amber"
 grammar = "amber"
 path_suffixes = ["ab"]
-line_comments = ["// "]
+line_comments = ["// ", "/// "]
 autoclose_before = ";:.,=}])>\"$"
 brackets = [
     { start = "{", end = "}", close = true, newline = true },
