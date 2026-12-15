@@ -21,10 +21,6 @@
 (null) @constant
 (status) @variable.special
 
-(interpolation
-  "{" @punctuation.special
-  "}" @punctuation.special)
-
 (command
   "$" @punctuation.special)
 
@@ -148,3 +144,9 @@
   ":"
   ";"
 ] @punctuation.delimiter
+
+; Interpolation braces come after the generic brackets so they take precedence
+
+(interpolation
+  "{" @punctuation.special
+  "}" @punctuation.special)
